@@ -1,0 +1,489 @@
+<title>ExpectEasy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500;600;700&family=Parisienne&display=swap">
+<style>
+  :root{
+    --ivory:#f4f0e7;      /* warm porcelain base */
+    --ivory-2:#ece5d6;    /* softer raised surface */
+    --green:#2b4034;      /* muted deep eucalyptus */
+    --green-deep:#1f2f27; /* darkest green */
+    --sage:#64786b;       /* muted secondary */
+    --gold:#b1894f;       /* antique gold */
+    --gold-br:#c9a469;    /* brighter gold */
+    --ink:#283b32;        /* text on ivory */
+    --cream:#f3efe6;      /* text on green */
+    --cream-dim:#c6d1c5;  /* dim text on green */
+    --line:rgba(40,59,50,.14);
+    --line-c:rgba(243,239,230,.16);
+    --maxw:1180px;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ivory);color:var(--ink);
+    font-family:"Scheherazade New",Georgia,serif;font-weight:400;font-size:18px;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  h1,h2,h3,h4{font-family:"Scheherazade New",Georgia,serif;color:var(--ink);font-weight:600;margin:0;line-height:1.1;text-wrap:balance}
+  p{margin:0 0 1em}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(22px,5vw,64px)}
+  .script{font-family:"Parisienne",cursive;font-weight:400;color:var(--gold);line-height:1}
+
+  /* photo placeholder */
+  .ph{position:relative;overflow:hidden;background:
+      radial-gradient(130% 110% at 72% 12%, rgba(177,137,79,.18), transparent 55%),
+      linear-gradient(155deg,#365046 0%,#2b4034 55%,#1f2f27 100%)}
+  .ph::after{content:attr(data-cap);position:absolute;left:0;right:0;bottom:14px;text-align:center;
+      font-family:"Parisienne",cursive;font-size:17px;color:rgba(201,164,105,.72);padding:0 16px}
+  .ph .g{position:absolute;inset:0;margin:auto;width:42px;height:42px;color:rgba(201,164,105,.45)}
+
+  /* curtain reveal */
+  .curtain{position:fixed;inset:0;z-index:200;background:var(--green-deep);display:flex;align-items:center;justify-content:center;
+      animation:lift 1.2s cubic-bezier(.76,0,.24,1) .6s forwards}
+  .curtain span{font-family:"Scheherazade New",serif;font-weight:500;font-size:clamp(34px,7vw,66px);color:var(--cream);
+      opacity:0;animation:fade .7s ease .1s forwards}
+  @keyframes lift{to{transform:translateY(-102%)}}
+  @keyframes fade{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.curtain{display:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  .rise{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .r1{animation-delay:1.25s}.r2{animation-delay:1.4s}.r3{animation-delay:1.55s}.r4{animation-delay:1.7s}
+  @media (prefers-reduced-motion:reduce){.rise{opacity:1;animation:none}}
+
+  /* nav */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s,box-shadow .4s}
+  header.nav.solid{background:rgba(31,47,39,.9);backdrop-filter:blur(12px)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:18px clamp(22px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .mark{width:36px;height:36px;flex:0 0 auto}
+  .brand .word{font-family:"Scheherazade New",serif;font-weight:600;font-size:26px;color:var(--cream);line-height:1}
+  nav.links{display:flex;gap:32px;align-items:center}
+  nav.links a{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim);transition:color .25s}
+  nav.links a:hover{color:var(--gold-br)}
+  @media(max-width:960px){nav.links{display:none}}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:.55em;font-family:"Scheherazade New",serif;font-weight:600;
+      font-size:15px;letter-spacing:.14em;text-transform:uppercase;padding:14px 30px;border-radius:2px;cursor:pointer;
+      border:1.5px solid transparent;transition:transform .25s,background .3s,color .3s,border-color .3s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn--gold{background:var(--gold);color:#22311f}
+  .btn--gold:hover{background:var(--gold-br)}
+  .btn--out-c{border-color:rgba(243,239,230,.45);color:var(--cream)}
+  .btn--out-c:hover{border-color:var(--gold);color:var(--gold-br)}
+  .btn--out-d{border-color:var(--ink);color:var(--ink)}
+  .btn--out-d:hover{background:var(--ink);color:var(--ivory)}
+  .btn svg{width:17px;height:17px}
+
+  /* section shells */
+  .sec{padding:clamp(72px,9vw,120px) 0}
+  .sec--green{background:var(--green);color:var(--cream)}
+  .sec--green h2,.sec--green h3,.sec--green h4{color:var(--cream)}
+  .sec--deep{background:var(--green-deep);color:var(--cream)}
+  .sec--deep h2{color:var(--cream)}
+  .h-lead{font-size:clamp(20px,2.4vw,26px);max-width:60ch;color:var(--sage)}
+  .sec--green .h-lead,.sec--deep .h-lead{color:var(--cream-dim)}
+
+  /* hero */
+  .hero{position:relative;min-height:92svh;display:flex;align-items:center;justify-content:center;text-align:center;isolation:isolate;color:var(--cream)}
+  .hero .bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;
+      background-image:
+        radial-gradient(90% 70% at 50% 8%, rgba(177,137,79,.2), transparent 55%),
+        radial-gradient(120% 90% at 50% 100%, #35504534, transparent 60%),
+        linear-gradient(170deg,#30483b 0%,#26392f 55%,#1c2b23 100%)}
+  .hero .wrap{padding-top:120px;padding-bottom:70px}
+  .hero .script{font-size:clamp(40px,7vw,78px);margin-bottom:6px}
+  .hero h1{font-size:clamp(46px,9vw,96px);font-weight:600;color:var(--cream);letter-spacing:-.5px;line-height:.98}
+  .hero .sub{max-width:52ch;margin:28px auto 38px;font-size:clamp(18px,2.1vw,21px);color:var(--cream);opacity:.9}
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* section heading block */
+  .shead{text-align:center;max-width:720px;margin:0 auto}
+  .shead h2{font-size:clamp(36px,5.4vw,60px);font-weight:600}
+  .shead .h-lead{margin:18px auto 0}
+
+  /* services interactive */
+  .svc-ui{display:grid;grid-template-columns:300px 1fr;gap:clamp(30px,4vw,60px);margin-top:56px;align-items:start}
+  @media(max-width:860px){.svc-ui{grid-template-columns:1fr;gap:26px}}
+  .svc-cat{font-family:"Scheherazade New",serif;font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--gold);margin:22px 0 8px}
+  .svc-cat:first-child{margin-top:0}
+  .svc-list{display:flex;flex-direction:column;gap:2px}
+  .svc-tab{font-family:"Scheherazade New",serif;font-size:21px;font-weight:500;text-align:left;background:none;border:none;
+      color:var(--ink);padding:9px 14px;border-radius:3px;cursor:pointer;transition:background .25s,color .25s;line-height:1.3}
+  .svc-tab:hover{color:var(--gold)}
+  .svc-tab.on{background:var(--green);color:var(--cream)}
+  @media(max-width:860px){
+    .svc-list{flex-direction:row;flex-wrap:wrap;gap:8px}
+    .svc-cat{width:100%}
+    .svc-tab{font-size:17px;padding:8px 14px;border:1px solid var(--line)}
+    .svc-tab.on{border-color:var(--green)}
+  }
+  .svc-detail{display:none;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,3vw,44px);align-items:start}
+  .svc-detail.on{display:grid}
+  @media(max-width:620px){.svc-detail.on{grid-template-columns:1fr;gap:22px}}
+  .svc-detail .ph{aspect-ratio:4/5;border-radius:4px}
+  .svc-detail h3{font-size:clamp(28px,3.6vw,40px);font-weight:600;margin-bottom:4px}
+  .svc-detail .tag{font-family:"Parisienne",cursive;color:var(--gold);font-size:26px;line-height:1;margin-bottom:22px}
+  .svc-block{margin-bottom:20px}
+  .svc-block .lbl{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:3px}
+  .svc-block p{margin:0;font-size:17px;line-height:1.7}
+
+  /* approach */
+  .appr-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,6vw,80px);align-items:center}
+  @media(max-width:820px){.appr-grid{grid-template-columns:1fr;gap:40px}}
+  .appr h2{font-size:clamp(34px,5vw,54px);font-weight:600}
+  .appr .big{font-size:clamp(19px,2.2vw,23px);color:var(--cream-dim);margin-top:22px;max-width:46ch}
+  .appoints{display:flex;flex-direction:column;gap:28px}
+  .appoint h4{font-family:"Scheherazade New",serif;font-size:22px;font-weight:600;color:var(--cream);margin-bottom:4px}
+  .appoint p{margin:0;font-size:17px;color:var(--cream-dim)}
+
+  /* deals */
+  .deal-band{text-align:center;background:var(--green);color:var(--cream);border-radius:5px;padding:clamp(28px,4vw,42px);margin:48px auto 0;max-width:820px}
+  .deal-band .script{font-size:clamp(30px,4.5vw,48px);color:var(--gold-br);margin-bottom:6px}
+  .deal-band p{margin:8px 0 0;color:var(--cream-dim);font-size:18px}
+  .price-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,66px);margin-top:52px}
+  @media(max-width:760px){.price-cols{grid-template-columns:1fr;gap:46px}}
+  .pg h3{font-size:25px;font-weight:600;margin-bottom:16px;text-align:center}
+  .prow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+  .prow .pname{font-size:20px;font-weight:500}
+  .prow .pname small{display:block;font-family:"Scheherazade New",serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);font-weight:600}
+  .prow .pamt{font-weight:600;font-size:21px;color:var(--gold);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .prow .pamt .two{color:var(--sage);font-weight:500}
+  .pg.sig .prow{grid-template-columns:1fr auto auto;gap:18px}
+  .pg.sig .pamt{min-width:72px}
+  .sig-head{display:grid;grid-template-columns:1fr auto auto;gap:18px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);font-weight:600;padding-bottom:6px}
+  .sig-head span:not(:first-child){text-align:right;min-width:72px}
+  .deal-note{text-align:center;color:var(--sage);font-size:16px;margin-top:34px}
+
+  /* founder */
+  .f-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,6vw,80px);align-items:center}
+  @media(max-width:820px){.f-grid{grid-template-columns:1fr;gap:40px}}
+  .f-port{position:relative}
+  .f-port .frame{position:absolute;inset:16px -16px -16px 16px;border:1.5px solid var(--gold);border-radius:4px;z-index:0}
+  .f-port .ph{position:relative;z-index:1;aspect-ratio:4/5;border-radius:4px}
+  .founder h2{font-size:clamp(38px,5.2vw,58px);font-weight:600;margin-bottom:2px}
+  .founder .role{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:24px}
+
+  /* contact */
+  .contact{text-align:center}
+  .contact .script{font-size:clamp(34px,5vw,56px);color:var(--gold-br);margin-bottom:4px}
+  .contact h2{font-size:clamp(40px,6.5vw,78px);font-weight:600;color:var(--cream)}
+  .contact .phone{display:inline-block;font-family:"Scheherazade New",serif;font-weight:600;font-size:clamp(32px,5.5vw,56px);color:var(--gold-br);margin:28px 0 10px;letter-spacing:1px}
+  .contact .sub{max-width:52ch;margin:0 auto 36px;font-size:19px;color:var(--cream-dim)}
+  .contact-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .cmeta{display:flex;gap:clamp(30px,6vw,64px);justify-content:center;flex-wrap:wrap;margin-top:58px}
+  .cmeta .k{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:5px}
+  .cmeta .v{font-size:19px;color:var(--cream)}
+  .signoff{text-align:center;padding:clamp(40px,6vw,70px) 0;background:var(--ivory)}
+  .signoff .script{font-size:clamp(34px,6vw,60px);color:var(--gold)}
+
+  /* footer */
+  footer{background:var(--green-deep);color:var(--cream-dim);padding:34px 0}
+  .foot{max-width:var(--maxw);margin:0 auto;padding:0 clamp(22px,5vw,64px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:15px}
+  .foot .word{font-family:"Scheherazade New",serif;font-weight:600;font-size:23px;color:var(--cream)}
+
+  .wa{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:var(--gold);color:#1f2f27;
+      display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(31,47,39,.4);transition:transform .25s,background .25s}
+  .wa:hover{transform:translateY(-3px) scale(1.05);background:var(--gold-br)}
+  .wa svg{width:30px;height:30px}
+</style>
+
+<div class="curtain" aria-hidden="true"><span>ExpectEasy</span></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="ExpectEasy home">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 6 L41 21 M24 6 L7 21" stroke="#f3efe6" stroke-width="2" stroke-linecap="round"/>
+        <path d="M11 20 V39 H37 V20" stroke="#f3efe6" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M24 23c-3.4-3.3-8-1.2-8 2.4 0 3.1 4.2 5.6 8 8.6 3.8-3 8-5.5 8-8.6 0-3.6-4.6-5.7-8-2.4Z" fill="#b1894f"/>
+      </svg>
+      <span class="word">ExpectEasy</span>
+    </a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#approach">Approach</a>
+      <a href="#deals">Deals</a>
+      <a href="#founder">Founder</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn--gold" href="https://wa.me/917565911211?text=Hello%20ExpectEasy%2C%20I%27d%20like%20to%20book%20a%20session." target="_blank" rel="noopener">Book now</a>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="bg"></div>
+  <div class="wrap">
+    <div class="script rise r1">Expect your best,</div>
+    <h1 class="rise r2">easy, at home.</h1>
+    <p class="sub rise r3">Massage, beauty and relaxation from highly qualified professionals who bring everything needed right to the comfort of your home.</p>
+    <div class="hero-ctas rise r4">
+      <a class="btn btn--gold" href="https://wa.me/917565911211?text=Hello%20ExpectEasy%2C%20I%27d%20like%20to%20book%20a%20session." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg>
+        Book via WhatsApp
+      </a>
+      <a class="btn btn--out-c" href="#services">View services</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Our Services</h2>
+      <p class="h-lead">Choose a treatment to see exactly how it works, what we bring, and who it suits best.</p>
+    </div>
+    <div class="svc-ui">
+      <div>
+        <div class="svc-cat">Massage</div>
+        <div class="svc-list">
+          <button class="svc-tab on" data-t="swedish">Swedish Massage</button>
+          <button class="svc-tab" data-t="deep">Deep Tissue</button>
+          <button class="svc-tab" data-t="aroma">Aroma Therapy</button>
+          <button class="svc-tab" data-t="potli">Potli (Herbal Pouch)</button>
+          <button class="svc-tab" data-t="stone">Hot Stone</button>
+          <button class="svc-tab" data-t="reflex">Foot Reflexology</button>
+        </div>
+        <div class="svc-cat">Movement</div>
+        <div class="svc-list">
+          <button class="svc-tab" data-t="yoga">Yoga &amp; Stretching</button>
+        </div>
+        <div class="svc-cat">Beauty</div>
+        <div class="svc-list">
+          <button class="svc-tab" data-t="facial">Facial &amp; Skin Care</button>
+          <button class="svc-tab" data-t="mani">Manicure &amp; Pedicure</button>
+        </div>
+      </div>
+
+      <div class="svc-panels">
+        <div class="svc-detail on" id="swedish">
+          <div class="ph" data-cap="A calming massage moment"><svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 32c6-7 12-7 18 0M24 32c6-7 12-7 18 0"/><path d="M4 40h40"/></svg></div>
+          <div>
+            <h3>Swedish Massage</h3>
+            <div class="tag">Gentle, full-body relaxation</div>
+            <div class="svc-block"><div class="lbl">The method</div><p>Long, flowing strokes with soft kneading and circular movements across the whole body, always working toward the heart to calm the nervous system and release light tension.</p></div>
+            <div class="svc-block"><div class="lbl">What we bring</div><p>Warm, skin-friendly massage oil, fresh towels, and a portable massage table or your own bed.</p></div>
+            <div class="svc-block"><div class="lbl">Best suited for</div><p>First timers, everyday stress, restless sleep, and anyone who simply wants to switch off.</p></div>
+          </div>
+        </div>
+
+        <div class="svc-detail" id="deep">
+          <div class="ph" data-cap="Firm, focused bodywork"><svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 32c6-7 12-7 18 0M24 32c6-7 12-7 18 0"/><path d="M4 40h40"/></svg></div>
+          <div>
+            <h3>Deep Tissue</h3>
+            <div class="tag">Firm relief for stubborn tension</div>
+            <div class="svc-block"><div class="lbl">The method</div><p>Slow, firm strokes and sustained pressure that reach the deeper muscle layers and fascia, releasing knots and chronic tightness gradually and never in a rush.</p></div>
+            <div class="svc-block"><div class="lbl">What we bring</div><p>A little oil for grip, and focused hand, forearm and elbow pressure.</p></div>
+            <div class="svc-block"><div class="lbl">Best suited for</div><p>Chronic pain, stiff shoulders and back, desk posture, and active bodies.</p></div>
+          </div>
+        </div>
+
+        <div class="svc-detail" id="aroma">
+          <div class="ph" data-cap="Essential oils and calm"><svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M20 6h8M24 6v8M16 20h16l-2 20H18Z"/></svg></div>
+          <div>
+            <h3>Aroma Therapy</h3>
+            <div class="tag">Calm for body and mind</div>
+            <div class="svc-block"><div class="lbl">The method</div><p>A gentle, flowing massage paired with therapeutic essential oils chosen for how you want to feel, absorbed through both the skin and the breath.</p></div>
+            <div class="svc-block"><div class="lbl">What we bring</div><p>A carrier oil blended with essential oils such as lavender and eucalyptus, and warm towels.</p></div>
+            <div class="svc-block"><div class="lbl">Best suited for</div><p>Stress, anxiety, low energy, and a gentle emotional reset.</p></div>
+          </div>
+        </div>
+
+        <div class="svc-detail" id="potli">
+          <div class="ph" data-cap="Warm herbal pouches"><svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M18 8h12l-3 6a9 9 0 11-6 0Z"/></svg></div>
+          <div>
+            <h3>Potli (Herbal Pouch)</h3>
+            <div class="tag">Warm, herbal, deeply soothing</div>
+            <div class="svc-block"><div class="lbl">The method</div><p>Warm cloth pouches filled with herbs and spices are gently pressed and glided along the body, carrying soothing heat and herbal goodness into tired muscles and joints.</p></div>
+            <div class="svc-block"><div class="lbl">What we bring</div><p>Freshly prepared herbal potli pouches, warm oil and gentle heat.</p></div>
+            <div class="svc-block"><div class="lbl">Best suited for</div><p>Joint pain, stiffness, and anyone craving deep, traditional relief.</p></div>
+          </div>
+        </div>
+
+        <div class="svc-detail" id="stone">
+          <div class="ph" data-cap="Smooth heated stones"><svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="24" cy="30" rx="16" ry="5"/><ellipse cx="24" cy="23" rx="12" ry="4"/><ellipse cx="24" cy="17" rx="8" ry="3"/></svg></div>
+          <div>
+            <h3>Hot Stone</h3>
+            <div class="tag">Melt away with warmth</div>
+            <div class="svc-block"><div class="lbl">The method</div><p>Smooth heated stones rest on key points and glide over the muscles, letting warmth soften tension so the body can be worked gently and deeply.</p></div>
+            <div class="svc-block"><div class="lbl">What we bring</div><p>Heated basalt stones and nourishing oil.</p></div>
+            <div class="svc-block"><div class="lbl">Best suited for</div><p>Deep relaxation, cold or tense muscles, and winter unwinding.</p></div>
+          </div>
+        </div>
+
+        <div class="svc-detail" id="reflex">
+          <div class="ph" data-cap="Reflexology for the feet"><svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M16 10c6 0 10 5 10 14s-4 14-10 14-8-6-8-12 2-16 8-16Z"/><path d="M28 16h8M28 22h7M28 28h6"/></svg></div>
+          <div>
+            <h3>Foot Reflexology</h3>
+            <div class="tag">Rest, starting from your feet</div>
+            <div class="svc-block"><div class="lbl">The method</div><p>Precise thumb and finger pressure on reflex points across the feet, combined with a relaxing foot massage to settle the whole body.</p></div>
+            <div class="svc-block"><div class="lbl">What we bring</div><p>A soothing foot balm and an optional warm soak.</p></div>
+            <div class="svc-block"><div class="lbl">Best suited for</div><p>Tired feet, long days, and quick, grounding relaxation.</p></div>
+          </div>
+        </div>
+
+        <div class="svc-detail" id="yoga">
+          <div class="ph" data-cap="Yoga and assisted stretching"><svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="9" r="4"/><path d="M24 14v13M12 20l12 4 12-4M24 27l-8 14M24 27l8 14"/></svg></div>
+          <div>
+            <h3>Yoga &amp; Stretching</h3>
+            <div class="tag">Move better, feel lighter</div>
+            <div class="svc-block"><div class="lbl">The method</div><p>A session built to your level and goals, with guided postures, assisted stretching, mobility work and breathing, progressing gently over time.</p></div>
+            <div class="svc-block"><div class="lbl">What we bring</div><p>A mat, yours or ours, and simple props.</p></div>
+            <div class="svc-block"><div class="lbl">Best suited for</div><p>Flexibility, stiffness, beginners, and building a steady routine.</p></div>
+          </div>
+        </div>
+
+        <div class="svc-detail" id="facial">
+          <div class="ph" data-cap="Facial and skin care"><svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c6 7 10 12 10 19a10 10 0 11-20 0c0-7 4-12 10-19Z"/></svg></div>
+          <div>
+            <h3>Facial &amp; Skin Care</h3>
+            <div class="tag">A natural, healthy glow</div>
+            <div class="svc-block"><div class="lbl">The method</div><p>Cleansing, gentle exfoliation, steam and extraction as needed, a relaxing face massage, and a mask suited to your skin.</p></div>
+            <div class="svc-block"><div class="lbl">What we bring</div><p>Professional skincare products and clean, sanitised tools.</p></div>
+            <div class="svc-block"><div class="lbl">Best suited for</div><p>Dull or tired skin, special occasions, and regular self care.</p></div>
+          </div>
+        </div>
+
+        <div class="svc-detail" id="mani">
+          <div class="ph" data-cap="Manicure and pedicure"><svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30c0-8 3-16 10-16s10 8 10 16M14 30c0 5 3 8 10 8s10-3 10-8"/></svg></div>
+          <div>
+            <h3>Manicure &amp; Pedicure</h3>
+            <div class="tag">Cared for hands and feet</div>
+            <div class="svc-block"><div class="lbl">The method</div><p>A warm soak, nail shaping, cuticle care, exfoliation, a relaxing massage and a flawless finish.</p></div>
+            <div class="svc-block"><div class="lbl">What we bring</div><p>Sanitised tools and quality products.</p></div>
+            <div class="svc-block"><div class="lbl">Best suited for</div><p>Grooming, relaxation, and looking your best for an event.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="sec sec--green appr" id="approach">
+  <div class="wrap appr-grid">
+    <div>
+      <h2>We understand your body first.</h2>
+      <p class="big">Every session begins with a short wellness consultation, grounded in a real study of physiology. Pressure, mobility and technique are set to the person, never to the name of a treatment.</p>
+    </div>
+    <div class="appoints">
+      <div class="appoint"><h4>A real consultation</h4><p>A short conversation before we begin, so the session genuinely fits you.</p></div>
+      <div class="appoint"><h4>Tuned to you</h4><p>Pressure and technique adjusted live to your body and your comfort.</p></div>
+      <div class="appoint"><h4>Safe and respected</h4><p>Health screening, privacy and clear boundaries, always with your consent.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEALS -->
+<section class="sec" id="deals">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Current Deals</h2>
+      <p class="h-lead">Indicative home service pricing, confirmed on booking once your session length and needs are agreed.</p>
+    </div>
+    <div class="deal-band">
+      <div class="script">Save 12% on every advance package</div>
+      <p>Book a bundle in advance and enjoy a lower rate on every signature full body massage.</p>
+    </div>
+    <div class="price-cols">
+      <div class="pg">
+        <h3>Targeted Therapy</h3>
+        <div class="prow"><span class="pname">Head Massage<small>20 min</small></span><span class="pamt">₹400</span></div>
+        <div class="prow"><span class="pname">Foot Reflexology<small>20 min</small></span><span class="pamt">₹500</span></div>
+        <div class="prow"><span class="pname">Face Lymphatic Drainage<small>20 min</small></span><span class="pamt">₹600</span></div>
+        <div class="prow"><span class="pname">Neck &amp; Shoulder Relief<small>20 min</small></span><span class="pamt">₹700</span></div>
+        <div class="prow"><span class="pname">Leg Pain Relief<small>30 min</small></span><span class="pamt">₹800</span></div>
+        <div class="prow"><span class="pname">Head, Neck &amp; Shoulder<small>30 min</small></span><span class="pamt">₹900</span></div>
+      </div>
+      <div class="pg sig">
+        <h3>Signature Full Body</h3>
+        <div class="sig-head"><span>Therapy</span><span>60m</span><span>90m</span></div>
+        <div class="prow"><span class="pname">Swedish</span><span class="pamt">₹1,499</span><span class="pamt two">₹2,199</span></div>
+        <div class="prow"><span class="pname">Aroma Therapy</span><span class="pamt">₹1,499</span><span class="pamt two">₹2,199</span></div>
+        <div class="prow"><span class="pname">Deep Tissue</span><span class="pamt">₹1,699</span><span class="pamt two">₹2,499</span></div>
+        <div class="prow"><span class="pname">Potli</span><span class="pamt">₹1,699</span><span class="pamt two">₹2,499</span></div>
+        <div class="prow"><span class="pname">Hot Stone</span><span class="pamt">₹1,799</span><span class="pamt two">₹2,699</span></div>
+        <div class="prow"><span class="pname">Baby &amp; Senior Care</span><span class="pamt">₹1,299</span><span class="pamt two">₹1,899</span></div>
+      </div>
+    </div>
+    <p class="deal-note">Our sessions support general wellness, relaxation, fitness and personal care. They are not a substitute for medical diagnosis or treatment.</p>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="sec sec--green" id="founder">
+  <div class="wrap f-grid">
+    <div class="f-port">
+      <div class="frame"></div>
+      <div class="ph" data-cap="Ruhinaaz Ansari"><svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="17" r="7"/><path d="M10 40c0-7 6-11 14-11s14 4 14 11"/></svg></div>
+    </div>
+    <div class="founder">
+      <h2>Ruhinaaz Ansari</h2>
+      <div class="role">Founder and Lead Wellness Therapist</div>
+      <p>Ruhinaaz founded ExpectEasy to make wellness genuinely accessible, without the compromise of a crowded salon or an impersonal centre.</p>
+      <p>With hands on experience across massage therapy, beauty and fitness, and years spent studying physiology, she built the practice on one idea. Understand each person's body first, then offer what truly suits it.</p>
+      <a class="btn btn--out-c" href="#contact" style="margin-top:8px">Book with our team</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec sec--deep contact" id="contact">
+  <div class="wrap">
+    <div class="script">Make time for yourself</div>
+    <h2>Book your session</h2>
+    <a class="phone" href="tel:+917565911211">+91 75659 11211</a>
+    <p class="sub">Send your preferred service, your area and a time that works. We will confirm a therapist and a slot.</p>
+    <div class="contact-ctas">
+      <a class="btn btn--gold" href="https://wa.me/917565911211?text=Hello%20ExpectEasy%2C%20I%27d%20like%20to%20book%20a%20session.%20Service%3A%20____%20%7C%20Area%2FPIN%3A%20____%20%7C%20Date%20%26%20time%3A%20____" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <a class="btn btn--out-c" href="tel:+917565911211">Call us</a>
+    </div>
+    <div class="cmeta">
+      <div><div class="k">Service area</div><div class="v">South Mumbai and across Mumbai</div></div>
+      <div><div class="k">Hours</div><div class="v">By appointment, 7 days</div></div>
+      <div><div class="k">Follow</div><div class="v">Instagram and Facebook</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="signoff"><div class="script">Expect your best, easy at home.</div></section>
+
+<footer>
+  <div class="foot">
+    <span class="word">ExpectEasy</span>
+    <span>Wellness, Comfort, Home.</span>
+    <span>© 2026 ExpectEasy, Mumbai</span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/917565911211?text=Hello%20ExpectEasy%2C%20I%27d%20like%20to%20book%20a%20session." target="_blank" rel="noopener" aria-label="Book on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.519 5.26l-.999 3.648 3.969-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.017-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script>
+  var nav=document.getElementById('nav');
+  var onScroll=function(){nav.classList.toggle('solid',window.scrollY>40)};
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  var tabs=document.querySelectorAll('.svc-tab');
+  var panels=document.querySelectorAll('.svc-detail');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on')});
+      panels.forEach(function(p){p.classList.remove('on')});
+      t.classList.add('on');
+      var el=document.getElementById(t.dataset.t);
+      if(el)el.classList.add('on');
+    });
+  });
+</script>
